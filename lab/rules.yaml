@@ -1,0 +1,25 @@
+# Assinaturas sintéticas para requisições ao servidor do laboratório.
+regras:
+  - id: LAB-ALERT
+    descricao: Registra a demonstração de alerta e de bloqueio
+    protocolo: http
+    porta: 80
+    padrao: '^/\?ips=(alert|drop)$'
+    acao: alert
+    origem:
+      banco: Laboratório IPS
+      id_original: demo-alert
+      licenca: Uso local
+      referencia: http://172.30.20.10/?ips=alert
+
+  - id: LAB-DROP
+    descricao: Bloqueia a demonstração de descarte
+    protocolo: http
+    porta: 80
+    padrao: '^/\?ips=drop$'
+    acao: drop
+    origem:
+      banco: Laboratório IPS
+      id_original: demo-drop
+      licenca: Uso local
+      referencia: http://172.30.20.10/?ips=drop

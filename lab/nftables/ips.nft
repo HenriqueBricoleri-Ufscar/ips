@@ -1,0 +1,15 @@
+table ip ips {
+
+    chain forward {
+
+        type filter hook forward priority filter;
+        policy accept;
+
+        # Trafego HTTP da Rede A para a Rede B.
+        ip saddr 172.30.10.0/24 \
+        ip daddr 172.30.20.0/24 \
+        tcp dport 80 \
+        counter queue num 10
+
+    }
+}

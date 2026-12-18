@@ -1,0 +1,149 @@
+# Adaptado do NAXSI em 2026-12-18. Escopo e créditos em SOURCES.md.
+# SPDX-FileCopyrightText: 2019 nbs-system <security@nbs-system.com>
+# SPDX-FileCopyrightText: 2022 Giovanni Dante Grazioli <deroad@kumo.xn--q9jyb4c>
+# SPDX-License-Identifier: GPL-3.0-or-later AND LGPL-3.0-only
+regras:
+  - id: IPS-1000
+    descricao: Palavras-chave SQL
+    protocolo: http
+    porta: 80
+    padrao: '(?i)select|union|update|delete|insert|table|from|ascii|hex|unhex|drop|load_file|substr|group_concat|dumpfile|bigint'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1000'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L22
+
+  - id: IPS-1003
+    descricao: Início de comentário SQL
+    protocolo: http
+    porta: 80
+    padrao: '/\*'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1003'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L26
+
+  - id: IPS-1004
+    descricao: Fim de comentário SQL
+    protocolo: http
+    porta: 80
+    padrao: '\*/'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1004'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L27
+
+  - id: IPS-1007
+    descricao: Comentário SQL de linha
+    protocolo: http
+    porta: 80
+    padrao: '--'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1007'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L31
+
+  - id: IPS-1017
+    descricao: Prefixo de variável de sistema SQL
+    protocolo: http
+    porta: 80
+    padrao: '@@'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1017'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L39
+
+  - id: IPS-1018
+    descricao: Funções e operadores JSON em SQL
+    protocolo: http
+    porta: 80
+    padrao: '(?i)::json|to_json|jsonb?_build|jsonb?_object|jsonb?_each|jsonb?_extract|jsonb?_typeof|jsonb?_array|jsonb_set|json_query|json_keys'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1018'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L40
+
+  - id: IPS-1200
+    descricao: Dois pontos consecutivos em caminho
+    protocolo: http
+    porta: 80
+    padrao: '\.\.'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1200'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L63
+
+  - id: IPS-1202
+    descricao: Referência ao arquivo de contas Unix
+    protocolo: http
+    porta: 80
+    padrao: '(?i)/etc/passwd'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1202'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L64
+
+  - id: IPS-1204
+    descricao: Referência ao interpretador de comandos Windows
+    protocolo: http
+    porta: 80
+    padrao: '(?i)cmd\.exe'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1204'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L66
+
+  - id: IPS-1302
+    descricao: Abertura de marcação HTML
+    protocolo: http
+    porta: 80
+    padrao: '<'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1302'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L77
+
+  - id: IPS-1303
+    descricao: Fechamento de marcação HTML
+    protocolo: http
+    porta: 80
+    padrao: '>'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1303'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L78
+
+  - id: IPS-1314
+    descricao: Acento grave em expressão JavaScript
+    protocolo: http
+    porta: 80
+    padrao: '`'
+    acao: alert
+    origem:
+      banco: NAXSI
+      id_original: '1314'
+      licenca: GPL-3.0-or-later AND LGPL-3.0-only
+      referencia: https://github.com/wargio/naxsi/blob/82c8e732527818fc8a3d9e460a6d75e931782671/naxsi_rules/naxsi_core.rules#L82
+

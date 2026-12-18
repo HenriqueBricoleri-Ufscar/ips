@@ -1,0 +1,27 @@
+{
+  "VP": 120,
+  "FN": 0,
+  "FP": 40,
+  "VN": 160,
+  "alertas": 160,
+  "bloqueios": 0,
+  "deteccao_pct": 100,
+  "falsos_positivos_pct": 20,
+  "legitimas_sem_ips": 200,
+  "legitimas_com_ips": 200,
+  "sem_ips": {
+    "media_ms": 0.4412449999999998,
+    "mediana_ms": 0.4535,
+    "p95_ms": 0.523
+  },
+  "com_ips": {
+    "media_ms": 0.9638950000000008,
+    "mediana_ms": 0.946,
+    "p95_ms": 1.287
+  },
+  "acrescimo": {
+    "media_ms": 0.5226500000000011,
+    "mediana_ms": 0.49249999999999994,
+    "p95_ms": 0.7639999999999999
+  }
+}

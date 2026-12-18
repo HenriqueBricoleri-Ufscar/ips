@@ -1,0 +1,15 @@
+/bin/
+/ROADMAP.md
+
+coverage.out
+coverage.html
+
+*.log
+
+*.tmp
+
+.vscode/
+.idea/
+
+.DS_Store
+Thumbs.db

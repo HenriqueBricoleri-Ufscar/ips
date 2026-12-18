@@ -1,0 +1,82 @@
+
+name: go-ips-lab
+
+services:
+
+  client:
+    build:
+      context: ./client
+
+    cap_add:
+      - NET_ADMIN
+
+    networks:
+      rede_a:
+        ipv4_address: 172.30.10.10
+
+    command: ["sleep", "infinity"]
+
+
+  ips:
+    # Recolhe o processo Go ao encerrar para permitir reinícios no mesmo contêiner.
+    init: true
+    build:
+      context: ..
+      dockerfile: lab/ips/Dockerfile
+
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+    sysctls:
+      net.ipv4.ip_forward: "1"
+
+    volumes:
+      - ../rules:/opt/go-ips/rules:ro
+      - ./rules.yaml:/opt/go-ips/lab/rules.yaml:ro
+      - ./nftables/ips.nft:/etc/nftables/ips.nft:ro
+
+    networks:
+      rede_a:
+        ipv4_address: 172.30.10.2
+
+      rede_b:
+        ipv4_address: 172.30.20.2
+
+    command: ["sleep", "infinity"]
+
+
+  server:
+    build:
+      context: ./server
+
+    cap_add:
+      - NET_ADMIN
+
+    networks:
+      rede_b:
+        ipv4_address: 172.30.20.10
+
+
+networks:
+
+  rede_a:
+    name: go-ips-lab-rede-a
+    driver: bridge
+    internal: true
+
+    ipam:
+      config:
+        - subnet: 172.30.10.0/24
+          gateway: 172.30.10.1
+
+
+  rede_b:
+    name: go-ips-lab-rede-b
+    driver: bridge
+    internal: true
+
+    ipam:
+      config:
+        - subnet: 172.30.20.0/24
+          gateway: 172.30.20.1

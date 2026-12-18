@@ -1,0 +1,13 @@
+id,positivo,negativo
+IPS-1000,/?q=SeLeCt,/?q=selec
+IPS-1003,/?q=a%2F%2Ab,/?q=a%2Fb
+IPS-1004,/?q=a%2A%2Fb,/?q=a%2Ab
+IPS-1007,/?q=a--b,/?q=a-b
+IPS-1017,/?q=%40%40nome,/?q=%40nome
+IPS-1018,/?q=JSONB_BUILD,/?q=jsonb-build
+IPS-1200,/?q=pasta%2F..%2Fitem,/?q=pasta%2F.%2Fitem
+IPS-1202,/?q=%2Fetc%2Fpasswd,/?q=%2Fetc%2Fpassw
+IPS-1204,/?q=CMD.EXE,/?q=cmd-exe
+IPS-1302,/?q=%3Ctexto,/?q=%28texto
+IPS-1303,/?q=texto%3E,/?q=texto%29
+IPS-1314,/?q=%60texto,/?q=%27texto
