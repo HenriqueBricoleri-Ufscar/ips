@@ -70,10 +70,10 @@ O artigo [*Large Language Models for Network Intrusion Detection Systems*](https
 
 ## Instalação
 
-1. **Obtenção do projeto.** O código está disponível no GitHub em **Code → Download ZIP**. Outra opção é a clonagem com [Git](https://git-scm.com/). Nesse caso, `URL_DO_REPOSITORIO` representa o endereço disponível em **Code → HTTPS**.
-
+1. **Obtenção do projeto.** O código está disponível no GitHub em **Code → Download ZIP**. Outra opção é a clonagem com Git.
+   
    ```bash
-   git clone URL_DO_REPOSITORIO
+   git clone https://github.com/HenriqueBricoleri-Ufscar/ips 
    ```
 
 2. **Construção das imagens.** Com o Docker em execução, os comandos abaixo devem ser executados na raiz do projeto, onde está o `Makefile`. A primeira construção requer acesso à internet para baixar as imagens e as dependências.
