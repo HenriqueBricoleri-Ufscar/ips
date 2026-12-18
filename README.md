@@ -1,8 +1,8 @@
-# IPS Go — Sistema de Prevenção de Intrusões
+# IPS — Sistema de Prevenção de Intrusões
 
 ## Conceito do projeto
 
-O IPS Go é um sistema de prevenção de intrusões (*Intrusion Prevention System*) desenvolvido em Go para estudar como uma requisição HTTP pode ser identificada como suspeita e bloqueada antes de chegar ao servidor.
+O IPS é um sistema de prevenção de intrusões (*Intrusion Prevention System*) desenvolvido em Go para estudar como uma requisição HTTP pode ser identificada como suspeita e bloqueada antes de chegar ao servidor.
 
 O laboratório em Docker permite acompanhar o trajeto dos pacotes, investigar alertas em requisições legítimas e medir o impacto da inspeção no tempo de resposta.
 
